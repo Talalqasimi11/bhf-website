@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balochistan Hope Foundation</title>
+  <meta name="description" content="Balochistan Hope Foundation serves underprivileged communities through healthcare, education, social welfare, clean water, and emergency relief.">
+  <style>
+    :root {
+      --green: #1f4d2b;
+      --green-dark: #163920;
+      --gold: #c9a227;
+      --cream: #fdfaf2;
+      --text: #2b2b2b;
+      --muted: #5f6b62;
+      --white: #ffffff;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.25;
+      color: var(--green-dark);
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: var(--green-dark);
+      font-size: 1.05rem;
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav ul a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .nav ul a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-block;
+      background: #c0392b;
+      color: var(--white);
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #a93226; }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+    }
+
+    .btn-outline:hover { background: var(--white); color: var(--green-dark); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: var(--white);
+      padding: 4.5rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .tagline {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .hero .actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    section { padding: 4rem 0; }
+
+    section h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-intro {
+      text-align: center;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .divider {
+      width: 70px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 1.5rem;
+      border-radius: 2px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card-plain {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--green);
+    }
+
+    .card-plain h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Programs */
+    .programs { background: var(--white); }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .program {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid #ece4cc;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .program:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .program .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .program h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .program p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery figure {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .gallery figcaption {
+      background: var(--white);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Get Involved */
+    .involved { background: var(--green-dark); color: var(--white); }
+
+    .involved h2 { color: var(--white); }
+    .involved .section-intro { color: #d8e3da; }
+    .involved .divider { background: var(--gold); }
+
+    .involved-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .involved-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .involved-card h3 {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .involved-card p { color: #e3ece5; margin-bottom: 1.25rem; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-info strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-form {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--green-dark);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d5d9cf;
+      border-radius: 8px;
+      font: inherit;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+
+    .contact-form button {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover { background: var(--green-dark); }
+
+    /* Footer */
+    footer {
+      background: var(--green-dark);
+      color: #d8e3da;
+      padding: 2.5rem 0 1.5rem;
+      text-align: center;
+    }
+
+    footer img {
+      width: 80px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    footer nav {
+      margin-bottom: 1rem;
+    }
+
+    footer nav a {
+      color: #d8e3da;
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    footer nav a:hover { color: var(--gold); }
+
+    footer .copy {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav { justify-content: center; text-align: center; }
+      .nav ul { justify-content: center; }
+      section { padding: 3rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <img src="logo.jpeg" alt="Balochistan Hope Foundation logo">
+        <span>Balochistan Hope Foundation</span>
+      </a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#get-involved">Get Involved</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#get-involved" class="btn">Donate Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Balochistan Hope Foundation</h1>
+      <p class="tagline">Together for a Better Balochistan</p>
+      <p>Serving humanity and improving the quality of life of underprivileged communities through accessible healthcare, quality education, social welfare, and sustainable community development.</p>
+      <div class="actions">
+        <a href="#get-involved" class="btn">Get Involved</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Us</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Balochistan Hope Foundation is committed to serving humanity through compassion, integrity, and dedication.</p>
+      <div class="about-grid">
+        <div class="card-plain">
+          <h3>Our Mission</h3>
+          <p>Balochistan Hope Foundation is committed to serving humanity and improving the quality of life of underprivileged communities through accessible healthcare, quality education, social welfare, religious and moral development, and sustainable community development initiatives.</p>
+          <p style="margin-top: 0.75rem;">We support poor and deserving families, orphans, widows, unemployed individuals, and vulnerable communities by providing essential assistance, educational opportunities, healthcare services, food support, clean drinking water, and emergency relief.</p>
+        </div>
+        <div class="card-plain">
+          <h3>Our Vision</h3>
+          <p>To build a healthy, educated, peaceful, and prosperous society where every individual has equal opportunities, basic necessities, dignity, and hope for a better future.</p>
+          <p style="margin-top: 0.75rem;">We envision a society free from poverty, illiteracy, unemployment, and social injustice, where humanity, compassion, and mutual support prevail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <h2>Our Programs</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Our work covers the essential needs of families and communities across Balochistan.</p>
+      <div class="program-grid">
+        <div class="program">
+          <div class="icon">&#9829;</div>
+          <h3>Healthcare Services</h3>
+          <p>Accessible healthcare for families who cannot afford treatment.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#9998;</div>
+          <h3>Quality Education</h3>
+          <p>Educational opportunities for children and young people who need support to learn.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#9733;</div>
+          <h3>Youth Empowerment</h3>
+          <p>Building skills and confidence so young people can shape a better future.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#9881;</div>
+          <h3>Vocational Skills</h3>
+          <p>Training programs that help individuals, especially the unemployed, earn a livelihood.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#127838;</div>
+          <h3>Food Support</h3>
+          <p>Essential food assistance for poor families, orphans, and widows.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#128167;</div>
+          <h3>Clean Drinking Water</h3>
+          <p>Providing access to safe drinking water for vulnerable communities.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#127968;</div>
+          <h3>Poverty Alleviation</h3>
+          <p>Financial assistance and support for the marginalized and vulnerable.</p>
+        </div>
+        <div class="program">
+          <div class="icon">&#9888;</div>
+          <h3>Emergency Relief</h3>
+          <p>Rapid assistance for families affected by emergencies and disasters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2>Our Office</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Our office in Turbat, where our team works to serve the community.</p>
+      <div class="gallery">
+        <figure>
+          <img src="building.jpeg" alt="Balochistan Hope Foundation building in Turbat">
+          <figcaption>Our building in Turbat</figcaption>
+        </figure>
+        <figure>
+          <img src="office.jpeg" alt="Balochistan Hope Foundation office interior">
+          <figcaption>Our office</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get Involved -->
+  <section class="involved" id="get-involved">
+    <div class="container">
+      <h2>Get Involved</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Every contribution helps us reach more families. Here is how you can help.</p>
+      <div class="involved-grid">
+        <div class="involved-card">
+          <h3>Donate</h3>
+          <p>Support our programs with a donation to help families in need.</p>
+          <a href="#contact" class="btn">Donate Now</a>
+        </div>
+        <div class="involved-card">
+          <h3>Volunteer</h3>
+          <p>Give your time and skills to support our work in the community.</p>
+          <a href="#contact" class="btn">Volunteer With Us</a>
+        </div>
+        <div class="involved-card">
+          <h3>Sponsor a Family</h3>
+          <p>Stand with an orphan, widow, or poor family and help them build a better life.</p>
+          <a href="#contact" class="btn">Ask How to Sponsor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div class="divider"></div>
+      <p class="section-intro">We would love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>
+            <strong>Address</strong>
+            Jamia Masjid Muhammadiya, Zarat Colony,<br>
+            Near Bolan School, Turbat, Balochistan, Pakistan
+          </p>
+          <p>
+            <strong>Phone</strong>
+            <a href="tel:0852419900">0852419900</a>
+          </p>
+          <p>
+            <strong>Email</strong>
+            <a href="mailto:Bln.hopefoundation@gmail.com">Bln.hopefoundation@gmail.com</a>
+          </p>
+        </div>
+        <form class="contact-form" action="mailto:Bln.hopefoundation@gmail.com" method="post" enctype="text/plain">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <img src="logo.jpeg" alt="Balochistan Hope Foundation logo">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#get-involved">Get Involved</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p>Together for a Better Balochistan</p>
+      <p class="copy">&copy; 2026 Balochistan Hope Foundation. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
